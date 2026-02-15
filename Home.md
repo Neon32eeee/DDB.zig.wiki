@@ -1,4 +1,7 @@
-DDB был создан как минимальный набор инструментав для уравеления DB, и минимальность интрументов вырожается тем что тут нету готовый find и подобный вещей только CRUD операции, а в остальном вы вольны делать любые алгоритмы. Сама структура DDB от части хоть и взята с реалиционой модели но приэтом предостовляет 3 сущности для работы:
-- DB которая упрвляет остальными, является обощеным инструменталием.
-- Table которая хранить elements и предостовляет удобное опирирование element.
-- Element уже и является единицой хранения данный.
+DDB was created as a minimal set of tools for managing a database, and this minimalism is expressed in the fact that there are no ready-made find methods or similar conveniences — only basic CRUD operations. Everything else you are free to implement with any algorithms you want.
+
+The structure of DDB is partly borrowed from the relational model, but at the same time it provides just three main entities to work with:
+
+- **DB** — the top-level object that manages everything else and serves as a general-purpose toolkit.
+- **Table** — stores elements and provides convenient operations on those elements.
+- **Element** — the actual unit of data storage.

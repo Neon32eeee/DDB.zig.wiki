@@ -1,3 +1,4 @@
+# DDB
 DDB was created as a minimal set of tools for managing a database, and this minimalism is expressed in the fact that there are no ready-made find methods or similar conveniences — only basic CRUD operations. Everything else you are free to implement with any algorithms you want.
 
 The structure of DDB is partly borrowed from the relational model, but at the same time it provides just three main entities to work with:
@@ -5,3 +6,8 @@ The structure of DDB is partly borrowed from the relational model, but at the sa
 - **DB** — the top-level object that manages everything else and serves as a general-purpose toolkit.
 - **Table** — stores elements and provides convenient operations on those elements.
 - **Element** — the actual unit of data storage.
+
+## Page:
+- [[DB-stuctur]]
+- [[Table-structur]]
+- [[Element]]

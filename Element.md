@@ -109,24 +109,3 @@ if (users_table.get(0)) |row| {
     std.debug.print("{s} (id {d}, active: {})\n", .{name, id, active});
 }
 ```
-
-#### 3. Recommended style with fromStruct / toStruct
-
-```zig
-const User = struct {
-    id:   i32,
-    name: []const u8,
-    age:  u16,
-};
-
-// adding
-try users_table.append(
-    try Types.Element.fromStruct(User, .{ .id = 1, .name = "Alice", .age = 25 })
-);
-
-// reading
-if (users_table.get(0)) |row| {
-    const user = try row.toStruct(User);
-    std.debug.print("User: {s}, age {d}\n", .{ user.name, user.age });
-}
-```

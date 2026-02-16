@@ -11,7 +11,7 @@ The structure of DDB is partly borrowed from the relational model, but at the sa
 - **i32**
 - **[]const u8**
 - **bool**
-- **u64**
+- **f64**
 
 ## Page:
 - [[DB-stuctur]]

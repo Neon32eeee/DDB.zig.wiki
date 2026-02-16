@@ -7,6 +7,12 @@ The structure of DDB is partly borrowed from the relational model, but at the sa
 - **Table** — stores elements and provides convenient operations on those elements.
 - **Element** — the actual unit of data storage.
 
+## Supported field types
+- **i32**
+- **[]const u8**
+- **bool**
+- **u64**
+
 ## Page:
 - [[DB-stuctur]]
 - [[Table-structur]]

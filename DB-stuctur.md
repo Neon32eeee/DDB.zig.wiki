@@ -60,7 +60,9 @@ var db = try ddb.DB().init("DB.db", allocator);
 defer db.deinit();
 ```
 
-### Adding a table
+### Examples
+
+1. Adding a Table
 
 ```zig
 var gpa = std.heap.GeneralPurposeAllocator(.{}){};
@@ -78,7 +80,7 @@ const Users = struct {
 try db.createTable("users", Users);
 ```
 
-### Saving the database
+2. Saving the database
 
 ```zig
 var gpa = std.heap.GeneralPurposeAllocator(.{}){};
@@ -97,7 +99,7 @@ try db.createTable("users", Users);
 try db.save();
 ```
 
-### Loading the database
+3. Loading the database
 
 ```zig
 var gpa = std.heap.GeneralPurposeAllocator(.{}){};

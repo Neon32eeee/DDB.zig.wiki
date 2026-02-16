@@ -1,123 +1,112 @@
-The **DB** type is provided as a function that returns an instance of itself (`@This()`), with the following fields:
+The **Table** type is provided as a struct that represents a named collection of rows (elements) in the database, with the following fields:
 
-- `path`          — stores the file path where the database will be saved
-- `tables`        — hash map that contains all created tables (`std.AutoHashMap([]const u8, *Table)`)
-- `allocator`     — memory allocator used by the database and all its tables/elements
-- `metadata_buffer` — internal buffer used to ensure correct memory management during save/load
+- `rows`         — dynamic list that holds all elements/rows of this table (`std.ArrayList(Types.Element)`)
+- `allocator`    — memory allocator used for rows list and internal allocations
+- `tname`        — name of the table (also used as type tag for validation of appended elements)
+- `data_buffer`  — optional buffer for serialized data (used during save/load operations)
 
-### Function breakdown (DB)
+### Function breakdown (Table)
 
-- **`init`**  
-  Purpose: creates and initializes a new database instance  
-  Signature:  
+- **`init`**
+  Purpose: creates an empty table with given name  
+  Signature:
   ```zig
-  init(name_file: []const u8, allocator: std.mem.Allocator) !@This()
+  init(tname: []const u8, allocator: std.mem.Allocator) Table
   ```
 
-- **`deinit`**  
-  Purpose: frees all resources (tables, elements, buffers)  
-  Signature:  
+- **`append`**
+  Purpose: adds new element (row) to the end of the table  
+  Signature:
   ```zig
-  deinit(db: *@This()) void
+  append(self: *Table, row: Types.Element) !void
+  ```
+  Checks that `row.tname` matches table name, otherwise returns `error.InvalidType`
+
+- **`remove`**
+  Purpose: removes element at specified index and calls its `deinit`  
+  Signature:
+  ```zig
+  remove(self: *@This(), index: usize) void
+  ```
+  Does **not** perform bounds checking — caller must ensure index is valid
+
+- **`get`**
+  Purpose: returns element at given index (or null if index is out of bounds)  
+  Signature:
+  ```zig
+  get(self: Table, idx: usize) ?Types.Element
   ```
 
-- **`createTable`**  
-  Purpose: creates a new table with given name and element type, registers it in `db.tables`  
-  Signature:  
+- **`iterator`**
+  Purpose: returns iterator that allows walking through all rows  
+  Signature:
   ```zig
-  createTable(db: *@This(), name: []const u8, comptime T: type) !void
+  iterator(self: *@This()) Types.TableIterator
   ```
 
-- **`getTable`**  
-  Purpose: returns pointer to existing table or `null`  
-  Signature:  
+- **`deinit`**
+  Purpose: deinitializes all contained elements and frees internal structures  
+  Signature:
   ```zig
-  getTable(db: @This(), name: []const u8) ?*Table
+  deinit(self: *@This()) void
   ```
-
-- **`save`** / **`load`**  
-  Save entire database (all tables + all elements) to file  
-  Load and reconstruct the whole structure from file
 
 ### Examples
 
-#### 1. Creating DB + table through DB
+#### 1. Creating table manually and adding rows
 
 ```zig
-const std = @import("std");
-const ddb = @import("ddb"); // your library
+var table = Table.init("users", allocator);
+defer table.deinit();
 
-pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+var elem1 = Types.Element{ .tname = "users", .field = std.StringHashMap(Types.FieldType).init(allocator) };
+defer elem1.deinit();
+try elem1.setInt("id", 1);
+try elem1.setStr("name", "Alice");
 
-    var db = try ddb.DB().init("mydata.db", allocator);
-    defer db.deinit();
+var elem2 = Types.Element{ .tname = "users", .field = std.StringHashMap(Types.FieldType).init(allocator) };
+defer elem2.deinit();
+try elem2.setInt("id", 2);
+try elem2.setStr("name", "Bob");
 
-    const User = struct {
-        id:   i32,
-        name: []const u8,
-        age:  u16,
-    };
+try table.append(elem1);
+try table.append(elem2);
+```
 
-    // create table via DB (recommended way)
-    try db.createTable("users", User);
+#### 2. Reading rows using `get` and convenience getters
 
-    // get pointer to the table we just created
-    const users_table = db.getTable("users").?;
+```zig
+// assuming table already contains data
+if (table.get(0)) |row| {
+    const id   = row.getInt("id")   orelse 0;
+    const name = row.getStr("name") orelse "unknown";
+
+    std.debug.print("First row: {s} (id {d})\n", .{name, id});
+}
+
+if (table.get(1)) |row| {
+    const name = row.getStr("name") orelse "?";
+    std.debug.print("Second row name: {s}\n", .{name});
 }
 ```
 
-#### 2. Adding rows, getting by index, iterating
+#### 3. Iterating over all rows
 
 ```zig
-// continuing from previous code...
+var iter = table.iterator();
+while (iter.next()) |row| {
+    const id   = row.getInt("id")   orelse continue;
+    const name = row.getStr("name") orelse continue;
 
-const users_table = db.getTable("users").?;
-
-// adding rows
-try users_table.append( Types.Element.fromStruct(User, .{ .id = 1, .name = "Alice", .age = 25 }) );
-try users_table.append( Types.Element.fromStruct(User, .{ .id = 2, .name = "Bob",   .age = 34 }) );
-try users_table.append( Types.Element.fromStruct(User, .{ .id = 3, .name = "Carol", .age = 19 }) );
-
-// get row by index
-if (users_table.get(1)) |row| {
-    const user = try row.toStruct(User);
-    std.debug.print("User #2: {s}, age {d}\n", .{ user.name, user.age });
-    // → User #2: Bob, age 34
-}
-
-// iteration (recommended way)
-var iter = users_table.iterator();
-while (iter.next()) |elem| {
-    const u = try elem.toStruct(User);
-    std.debug.print("→ {d} | {s} | {d}\n", .{ u.id, u.name, u.age });
-}
-
-// or classic for-loop style
-for (users_table.rows.items, 0..) |elem, i| {
-    const u = try elem.toStruct(User);
-    std.debug.print("[{d}] {s} ({d} y.o)\n", .{ i, u.name, u.age });
+    std.debug.print("→ id: {d:>4} | name: {s}\n", .{id, name});
 }
 ```
 
-#### 3. Save & Load full example
+#### 4. Removing a row by index
 
 ```zig
-// save everything
-try db.save();
-
-// ... later, in another run or after restart
-
-var db2 = try ddb.DB().init("mydata.db", allocator);
-defer db2.deinit();
-
-try db2.load();  // restores all tables and all rows
-
-const users = db2.getTable("users").?;
-std.debug.print("Loaded table '{s}' with {d} rows\n", .{
-    users.tname,
-    users.rows.items.len
-});
+if (table.rows.items.len > 0) {
+    table.remove(0);           // removes first row
+    std.debug.print("First row removed, now {d} rows left\n", .{table.rows.items.len});
+}
 ```

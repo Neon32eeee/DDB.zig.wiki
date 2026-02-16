@@ -62,7 +62,7 @@ defer db.deinit();
 
 ### Examples
 
-1. Adding a Table
+#### 1. Adding a Table
 
 ```zig
 var gpa = std.heap.GeneralPurposeAllocator(.{}){};
@@ -80,7 +80,7 @@ const Users = struct {
 try db.createTable("users", Users);
 ```
 
-2. Saving the database
+#### 2. Saving the database
 
 ```zig
 var gpa = std.heap.GeneralPurposeAllocator(.{}){};
@@ -99,7 +99,7 @@ try db.createTable("users", Users);
 try db.save();
 ```
 
-3. Loading the database
+#### 3. Loading the database
 
 ```zig
 var gpa = std.heap.GeneralPurposeAllocator(.{}){};

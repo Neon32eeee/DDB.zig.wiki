@@ -1,6 +1,6 @@
 The **Element** type is provided as a struct that represents a single row/record in the table, with the following fields:
-- `tmane` — name of the table this element belongs to (used for type checking)
-- `filed` — hash map that contains all fields of this row (`std.StringHashMap(FiledType)`)
+- `tname` — name of the table this element belongs to (used for type checking)
+- `field` — hash map that contains all fields of this row (`std.StringHashMap(FieldType)`)
 
 ### Function breakdown (Element)
 
@@ -8,7 +8,7 @@ The **Element** type is provided as a struct that represents a single row/record
   Purpose: returns the raw value of a field
   Signature:
   ```zig
-  get(self: @This(), key: []const u8) ?FiledType
+  get(self: @This(), key: []const u8) ?FieldType
   ```
 
 - **`getAs`**
@@ -84,8 +84,8 @@ The **Element** type is provided as a struct that represents a single row/record
 
 ```zig
 var elem = Types.Element{
-    .tmane = "users",
-    .filed = std.StringHashMap(Types.FiledType).init(allocator),
+    .tname = "users",
+    .field = std.StringHashMap(Types.FiledType).init(allocator),
 };
 defer elem.deinit();
 

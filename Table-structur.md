@@ -30,6 +30,13 @@ The **Table** type is provided as a struct that represents a named collection of
   ```
   Does **not** perform bounds checking — caller must ensure index is valid
 
+- **`clear`**
+  Purpose: clears the table completely
+  Signature:
+  ```zig
+  clear(self: *@This()) void
+  ```
+
 - **`get`**
   Purpose: returns element at given index (or null if index is out of bounds)  
   Signature:
@@ -42,6 +49,12 @@ The **Table** type is provided as a struct that represents a named collection of
   Signature:
   ```zig
   iterator(self: *@This()) Types.TableIterator
+  ```
+- **`len`**
+  Purpose: returns rows len
+  Signature:
+  ```zig
+  len(self: @This()) usize
   ```
 
 - **`deinit`**

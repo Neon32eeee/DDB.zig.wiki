@@ -4,67 +4,31 @@ The **Element** type is provided as a struct that represents a single row/record
 
 ### Function breakdown (Element)
 
-- **`get`**
-  Purpose: returns the raw value of a field
+- **`get`**  
+  Purpose: returns the raw value of a field  
   Signature:
   ```zig
   get(self: @This(), key: []const u8) ?FieldType
   ```
 
-- **`getAs`**
-  Purpose: returns field value cast to desired type
+- **`getAs`**   
+  Purpose: returns field value cast to desired type  
   Signature:
   ```zig
   getAs(self: @This(), comptime T: type, key: []const u8) ?T
   ```
-
-- **`getInt`**
-  Purpose: returns integer field value
+- **`set`**  
+  Purpose: set the raw value of a field  
   Signature:
   ```zig
-  getInt(self: @This(), key: []const u8) ?i32
+  set(self: *@This(), key: []const u8, value: FieldType) !void
   ```
 
-- **`getStr`**
-  Purpose: returns string field value
-  Signature:
-  ```zig
-  getStr(self: @This(), key: []const u8) ?[]const u8
-  ```
-
-- **`getBool`**
-  Purpose: returns boolean field value
-  Signature:
-  ```zig
-  getBool(self: @This(), key: []const u8) ?bool
-  ```
-
-- **`setAs`**
-  Purpose: sets field value with type conversion
+- **`setAs`**   
+  Purpose: sets field value with type conversion   
   Signature:
   ```zig
   setAs(self: *@This(), comptime T: type, key: []const u8, value: T) !void
-  ```
-
-- **`setInt`**
-  Purpose: sets integer field value
-  Signature:
-  ```zig
-  setInt(self: *@This(), key: []const u8, value: i32) !void
-  ```
-
-- **`setStr`**
-  Purpose: sets string field value
-  Signature:
-  ```zig
-  setStr(self: *@This(), key: []const u8, value: []const u8) !void
-  ```
-
-- **`setBool`**
-  Purpose: sets boolean field value
-  Signature:
-  ```zig
-  setBool(self: *@This(), key: []const u8, value: bool) !void
   ```
 
 - **`save`** / **`load`**
@@ -89,9 +53,9 @@ var elem = Types.Element{
 };
 defer elem.deinit();
 
-try elem.setInt("id", 1);
-try elem.setStr("name", "Alice");
-try elem.setBool("active", true);
+try elem.setAs(i32, "id", 1);
+try elem.setAs([]const u8, "name", "Alice");
+try elem.setAs(bool, "active", true);
 
 try users_table.append(elem);
 ```
@@ -102,9 +66,9 @@ try users_table.append(elem);
 // continuing from previous code...
 
 if (users_table.get(0)) |row| {
-    const id     = row.getInt("id")     orelse 0;
-    const name   = row.getStr("name")   orelse "unknown";
-    const active = row.getBool("active") orelse false;
+    const id     = row.getAs(i32, "id")     orelse 0;
+    const name   = row.getAs([]const u8, "name")   orelse "unknown";
+    const active = row.getAs(bool, "active") orelse false;
 
     std.debug.print("{s} (id {d}, active: {})\n", .{name, id, active});
 }

@@ -26,9 +26,9 @@ The **Table** type is provided as a struct that represents a named collection of
   Purpose: removes element at specified index and calls its `deinit`  
   Signature:
   ```zig
-  remove(self: *@This(), index: usize) void
+  remove(self: *@This(), index: usize) !void
   ```
-  Does **not** perform bounds checking — caller must ensure index is valid
+  Returns error.InvalidIndex if the index does not exist
 
 - **`clear`**
   Purpose: clears the table completely  

@@ -1,6 +1,7 @@
 The **Element** type is provided as a struct that represents a single row/record in the table, with the following fields:
 - `tname` — name of the table this element belongs to (used for type checking)
 - `field` — hash map that contains all fields of this row (`std.StringHashMap(FieldType)`)
+- `scheme` — Array used to index fields   
 
 ### Function breakdown (Element)
 
@@ -17,6 +18,10 @@ The **Element** type is provided as a struct that represents a single row/record
   ```zig
   getAs(self: @This(), comptime T: type, key: []const u8) ?T
   ```
+
+
+- **`getIndex/getIndexAs`** Same as get and getAs but using an index instead of a key
+
 - **`set`**  
   Purpose: set the raw value of a field  
   Signature:
@@ -31,6 +36,8 @@ The **Element** type is provided as a struct that represents a single row/record
   setAs(self: *@This(), comptime T: type, key: []const u8, value: T) !void
   ```
 
+- **`setIndex/setIndexAs`** Same as set and setAs but using an index instead of a key
+
 - **`save`** / **`load`**
   Save all fields to binary writer
   Load fields from binary reader
@@ -39,7 +46,7 @@ The **Element** type is provided as a struct that represents a single row/record
   Purpose: frees hash map memory
   Signature:
   ```zig
-  deinit(self: *@This()) void
+  deinit(self: *@This(), allocator: std.mem.Allocator) void
   ```
 
 ### Examples
@@ -50,8 +57,9 @@ The **Element** type is provided as a struct that represents a single row/record
 var elem = Types.Element{
     .tname = "users",
     .field = std.StringHashMap(Types.FiledType).init(allocator),
+    .scheme = std.ArrayList([]const u8){},
 };
-defer elem.deinit();
+defer elem.deinit(allocator);
 
 try elem.setAs(i32, "id", 1);
 try elem.setAs([]const u8, "name", "Alice");

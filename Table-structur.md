@@ -18,9 +18,17 @@ The **Table** type is provided as a struct that represents a named collection of
   Purpose: adds new element (row) to the end of the table  
   Signature:
   ```zig
-  append(self: *Table, row: Types.Element) !void
+  append(self: *Table, item: Types.Element) !void
   ```
-  Checks that `row.tname` matches table name, otherwise returns `error.InvalidType`
+  Checks that `item.tname` matches table name, otherwise returns `error.InvalidType`
+
+- **`appendMany`** 
+  Purpose: adds multiple elements (rows) to the end of the table efficiently   
+  Signature:
+  ```zig
+  appendMany(self: *Table, items: []const Types.Element) !void
+  ```
+  Pre-allocates required memory and iterates through `items`. Validates that each `item.tname` matches the table name, returning `error.InvalidType` on the first mismatch.
 
 - **`remove`**
   Purpose: removes element at specified index and calls its `deinit`  

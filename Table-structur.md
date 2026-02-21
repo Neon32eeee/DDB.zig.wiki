@@ -90,8 +90,7 @@ defer elem2.deinit();
 try elem2.setInt("id", 2);
 try elem2.setStr("name", "Bob");
 
-try table.append(elem1);
-try table.append(elem2);
+try table.appendMany(&.{elem1, elem2})
 ```
 
 #### 2. Reading rows using `get` and convenience getters

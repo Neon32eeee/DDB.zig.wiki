@@ -8,7 +8,7 @@ When `db.save()` is called, DDB first saves everything to the main file, which i
 
 Data is written to the main file in the following format:
 ```
-[key length][key][tname length][tname]
+[key length][key][tname length][tname][row len]
 ```
 In this format, the key itself is used for subsequent restoration of db.tables and also for subsequent table file creation. The tname is then used for restoring each table.
 

@@ -13,7 +13,8 @@ The structure of DDB is partly borrowed from the relational model, but at the sa
 - **bool**
 - **f64**
 
-## Page:
-- [[DB-stuctur]]
-- [[Table-structur]]
-- [[Element]]
+## Page
+1. [[Core Concepts]]
+2. [[DB-stuctur]]
+3. [[Table-structur]]
+4. [[Element]]

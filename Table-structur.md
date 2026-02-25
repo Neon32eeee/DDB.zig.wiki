@@ -114,9 +114,9 @@ if (table.get(1)) |row| {
 
 ```zig
 var iter = table.iterator();
-while (iter.next()) |row| {
-    const id   = row.getInt("id")   orelse continue;
-    const name = row.getStr("name") orelse continue;
+while (iter.next()) |*row| {
+    const id   = row.*.getInt("id")   orelse continue;
+    const name = row.*.getStr("name") orelse continue;
 
     std.debug.print("→ id: {d:>4} | name: {s}\n", .{id, name});
 }

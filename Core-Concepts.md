@@ -2,7 +2,7 @@
 DDB uses snapshot storage, which means it initially stores everything in an in-memory format, but with the ability to save to disk.
 
 ### File Storage Structure
-When `db.save()` is called, DDB first saves everything to the main file, which is specified using db.path.
+When `db.save()` is called, DDB first saves everything to the main file, which is specified using db.path. Also, all lengths are u32
 
 1. Main File
 
@@ -23,6 +23,6 @@ In this format, the key is the name of the element's field, and the type byte is
 `0` - i32   
 `1` - []const u8   
 `2` - bool   
-`3` - f64   
+`3` - f64 (converts to u64 in file)
 
 The value length is read and written only if the type is []const u8 (byte = 1). The end byte is used to determine whether this is the last element; if not, it is 1; otherwise, if the last element is 0.

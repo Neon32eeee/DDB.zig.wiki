@@ -28,6 +28,15 @@ The **DB** type is provided as a function that returns the same named type (`@Th
   createTable(db: *@This(), name: []const u8, comptime T: type) !void
   ```
 
+
+- **`dropTable`**
+  Purpose: remove for `tables` and deinit table 
+  Signature:
+  ```zig
+  pub fn dropTable(db: *@This(), name: []const u8) !void
+  ```
+
+
 - **`getTable`**  
   Purpose: retrieves a table pointer by its name from the `tables` map  
   Signature:  

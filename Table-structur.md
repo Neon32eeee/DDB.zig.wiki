@@ -52,6 +52,13 @@ The **Table** type is provided as a struct that represents a named collection of
   get(self: Table, idx: usize) ?Types.Element
   ```
 
+- **`gitMut`**
+  Purpose: returns mutable element at given index 
+  Signature:
+  ```zig
+  pub fn getMut(self: *Table, index: usize) ?*Types.Element 
+  ```
+
 - **`iterator`**
   Purpose: returns iterator that allows walking through all rows  
   Signature:

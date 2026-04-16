@@ -52,7 +52,7 @@ The **Table** type is provided as a struct that represents a named collection of
   get(self: Table, idx: usize) ?Types.Element
   ```
 
-- **`gitMut`**
+- **`getMut`**
   Purpose: returns mutable element at given index 
   Signature:
   ```zig

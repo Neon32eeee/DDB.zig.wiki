@@ -44,6 +44,13 @@ The **DB** type is provided as a function that returns the same named type (`@Th
   getTable(db: @This(), name: []const u8) ?*Table
   ```
 
+- **`iterator`**
+  Purpose: returns an iterator for easily traversing all tables.    
+  Signature:
+  ```zig
+  pub fn iterator(db: *@This()) DBIterator
+  ```
+
 - **`save`**  
   Purpose: saves the entire database structure to disk  
   Signature:  
@@ -119,4 +126,29 @@ var db = try DB().init("DB.db", allocator);  // path must match the saved file
 defer db.deinit();
 
 try db.load();
+```
+
+#### 4. Usage database iterator
+
+```zig
+// Base init database
+
+const Users = struct {
+    id: i32,
+    name: []const u8,
+};
+
+const Item = struct {
+    name: []const u8,
+};
+
+try db.createTable("users", Users);
+try db.createTable("items", Item);
+
+var it = db.iterator();
+
+while (it.next()) |*t| {
+    // t - Mut Table 
+}
+
 ```

@@ -8,7 +8,14 @@ The structure of DDB is partly borrowed from the relational model, but at the sa
 - **Element** — the actual unit of data storage.
 
 ## Supported field types
+- **i8**
+- **i16**
 - **i32**
+- **i64**
+- **u8**
+- **u16**
+- **u32**
+- **u64**
 - **[]const u8**
 - **bool**
 - **f64**

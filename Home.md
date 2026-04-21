@@ -19,6 +19,7 @@ The structure of DDB is partly borrowed from the relational model, but at the sa
 - **[]const u8**
 - **bool**
 - **f64**
+- **array** ( supports an array of other supported types )
 
 ## Page
 1. [[Core Concepts]]

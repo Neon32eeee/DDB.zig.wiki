@@ -1,7 +1,7 @@
 The **Element** type is provided as a struct that represents a single row/record in the table, with the following fields:
 - `tname` — name of the table this element belongs to (used for type checking)
 - `field` — hash map that contains all fields of this row (`std.StringHashMap(FieldType)`)
-- `scheme` — Array used to index fields   
+- `scheme` — link to array used to index fields   
 
 ### Function breakdown (Element)
 

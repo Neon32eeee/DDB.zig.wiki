@@ -4,6 +4,7 @@ The **Table** type is provided as a struct that represents a named collection of
 - `allocator`    — memory allocator used for rows list and internal allocations
 - `tname`        — name of the table (also used as type tag for validation of appended elements)
 - `data_buffer`  — optional buffer for serialized data (used during save/load operations)
+- `mainScheme`   — a schema used to store all fields for full indexing and referencing from an element
 
 ### Function breakdown (Table)
 
@@ -11,14 +12,14 @@ The **Table** type is provided as a struct that represents a named collection of
   Purpose: creates an empty table with given name  
   Signature:
   ```zig
-  init(tname: []const u8, allocator: std.mem.Allocator) Table
+  init(tname: []const u8, allocator: std.mem.Allocator, scheme: std.ArrayList([]const u8)) Table
   ```
 
 - **`append`**
   Purpose: adds new element (row) to the end of the table  
   Signature:
   ```zig
-  append(self: *Table, item: Types.Element) !void
+  append(self: *Table, item: *Types.Element) !void
   ```
   Checks that `item.tname` matches table name, otherwise returns `error.InvalidType`
 
@@ -26,7 +27,7 @@ The **Table** type is provided as a struct that represents a named collection of
   Purpose: adds multiple elements (rows) to the end of the table efficiently   
   Signature:
   ```zig
-  appendMany(self: *Table, items: []const Types.Element) !void
+  appendMany(self: *Table, items: []const *Types.Element) !void
   ```
   Pre-allocates required memory and iterates through `items`. Validates that each `item.tname` matches the table name, returning `error.InvalidType` on the first mismatch.
 
@@ -97,7 +98,7 @@ defer elem2.deinit();
 try elem2.setInt("id", 2);
 try elem2.setStr("name", "Bob");
 
-try table.appendMany(&.{elem1, elem2})
+try table.appendMany(&.{&elem1, &elem2})
 ```
 
 #### 2. Reading rows using `get` and convenience getters

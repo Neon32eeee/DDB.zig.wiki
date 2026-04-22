@@ -31,5 +31,6 @@ In this format, the key is the name of the element's field, and the type byte is
 `8` - u16   
 `9` - u32   
 `10` - u64   
+`11` - array    
 
 The value length is read and written only if the type is []const u8 (byte = 1). The end byte is used to determine whether this is the last element; if not, it is 1; otherwise, if the last element is 0.

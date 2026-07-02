@@ -1,9 +1,10 @@
 The **DB** type is provided as a function that returns the same named type (`@This()`), which has the following fields:
 
-- `path` — used to store the file path where our database will be saved.
-- `tables` — a hash map that holds all the tables.
-- `allocator` — stores the memory allocator used by the database.
-- `metadata_buffer` — a buffer used to guarantee proper memory cleanup / release.
+- `path` - used to store the file path where our database will be saved.
+- `tables` - a hash map that holds all the tables.
+- `allocator` - stores the memory allocator used by the database.
+- `metadata_buffer` - a buffer used to guarantee proper memory cleanup / release.
+- `io` - used for further work with files.
 
 ### Function breakdown
 
@@ -11,7 +12,7 @@ The **DB** type is provided as a function that returns the same named type (`@Th
   Purpose: initializes the database  
   Signature:  
   ```zig
-  init(name_file: []const u8, allocator: std.mem.Allocator) !@This()
+  init(name_file: []const u8, allocator: std.mem.Allocator, io: std.Io) !@This()
   ```
 
 - **`deinit`**  
@@ -85,7 +86,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try DB().init("DB.db", allocator);
+var db = try DB().init("DB.db", allocator, io);
 defer db.deinit();
 
 const Users = struct {
@@ -103,7 +104,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try DB().init("DB.db", allocator);
+var db = try DB().init("DB.db", allocator, io);
 defer db.deinit();
 
 const Users = struct {
@@ -122,7 +123,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try DB().init("DB.db", allocator);  // path must match the saved file
+var db = try DB().init("DB.db", allocator, io);  // path must match the saved file
 defer db.deinit();
 
 try db.load();

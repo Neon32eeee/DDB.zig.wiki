@@ -1,7 +1,8 @@
 The **Element** type is provided as a struct that represents a single row/record in the table, with the following fields:
-- `tname` — name of the table this element belongs to (used for type checking)
-- `field` — hash map that contains all fields of this row (`std.StringHashMap(FieldType)`)
-- `scheme` — link to array used to index fields   
+- `tname` - name of the table this element belongs to (used for type checking)
+- `field` - hash map that contains all fields of this row (`std.StringHashMap(FieldType)`)
+- `scheme` - link to array used to index fields   
+- `allocator` - runs the allocator to duplicate and free arrays.
 
 ### Function breakdown (Element)
 
@@ -46,7 +47,7 @@ The **Element** type is provided as a struct that represents a single row/record
   Purpose: frees hash map memory
   Signature:
   ```zig
-  deinit(self: *@This(), allocator: std.mem.Allocator) void
+  deinit(self: *@This()) void
   ```
 
 ### Examples
@@ -59,7 +60,7 @@ var elem = Types.Element{
     .field = std.StringHashMap(Types.FiledType).init(allocator),
     .scheme = std.ArrayList([]const u8){},
 };
-defer elem.deinit(allocator);
+defer elem.deinit();
 
 try elem.setAs(i32, "id", 1);
 try elem.setAs([]const u8, "name", "Alice");

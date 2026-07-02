@@ -55,10 +55,13 @@ The **Element** type is provided as a struct that represents a single row/record
 #### 1. Creating and filling Element manually
 
 ```zig
+var scheme = std.ArrayList([]const u8).empty;
+
 var elem = Types.Element{
     .tname = "users",
     .field = std.StringHashMap(Types.FiledType).init(allocator),
-    .scheme = std.ArrayList([]const u8){},
+    .scheme = &scheme,
+    .allocator = allocator,
 };
 defer elem.deinit();
 

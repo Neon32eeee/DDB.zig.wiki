@@ -1,4 +1,4 @@
-The **DB** type is provided as a function that returns the same named type (`@This()`), which has the following fields:
+The **DB** type is provided as a struct that returns the same named type (`@This()`), which has the following fields:
 
 - `path` - used to store the file path where our database will be saved.
 - `tables` - a hash map that holds all the tables.
@@ -73,7 +73,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try ddb.DB().init("DB.db", allocator);
+var db = try ddb.DB.init("DB.db", allocator);
 defer db.deinit();
 ```
 
@@ -86,7 +86,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try DB().init("DB.db", allocator, io);
+var db = try DB.init("DB.db", allocator, io);
 defer db.deinit();
 
 const Users = struct {
@@ -104,7 +104,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try DB().init("DB.db", allocator, io);
+var db = try DB.init("DB.db", allocator, io);
 defer db.deinit();
 
 const Users = struct {
@@ -123,7 +123,7 @@ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
 defer _ = gpa.deinit();
 const allocator = gpa.allocator();
 
-var db = try DB().init("DB.db", allocator, io);  // path must match the saved file
+var db = try DB.init("DB.db", allocator, io);  // path must match the saved file
 defer db.deinit();
 
 try db.load();
